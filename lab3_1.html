@@ -1,0 +1,42 @@
+﻿<!DOCTYPE HTML>
+<html>
+<head>
+	<meta charset="UTF-8">
+	<title>ЛР13. Завдання 1. Бессараб ПП-26</title>
+</head>
+<body>
+	<p style="text-align: center;">Використання вбудованих функцій об'єкта Date </p>
+	<script>
+
+			"use strict";
+
+			let currentDate = new Date();
+
+			const days = ["Неділя", "Понеділок", "Вівторок", "Середа", "Четвер", "П'ятниця", "Субота"];
+			const months = ["січня", "лютого", "березня", "квітня", "травня", "червня", "липня", "серпня", "вересня", "жовтня", "листопада", "грудня"];
+
+			let dayOfWeek = days[currentDate.getDay()];
+			let dayOfMonth = currentDate.getDate();  
+			let monthName = months[currentDate.getMonth()]; 
+			let fullYear = currentDate.getFullYear(); 
+
+			let formattedDate = `${dayOfWeek}, ${dayOfMonth} ${monthName} ${fullYear} року.`;
+
+			let hours = currentDate.getHours();
+			let minutes = currentDate.getMinutes();
+			let seconds = currentDate.getSeconds();
+
+			let padZero = (num) => (num < 10 ? "0" + num : num);
+
+			let formattedTime = `${padZero(hours)}:${padZero(minutes)}:${padZero(seconds)}`;
+
+			document.write(`
+				<p>Сьогоднішня дата та час:</p>
+				<p style="font-size: 1.2em; font-weight: bold;">Дата: ${formattedDate}</p>
+				<p style="font-size: 1.2em; font-weight: bold;">Час: ${formattedTime}</p>
+			`);
+
+			console.log(`Повна дата: ${formattedDate} ${formattedTime}`);
+	</script>
+</body>
+</html>

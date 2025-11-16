@@ -1,0 +1,43 @@
+﻿<!DOCTYPE HTML>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>ЛР13. Завдання 2. Бессараб ПП-26</title>
+</head>
+<body>
+    <p style="text-align: center;">Використання вбудованих функцій об'єкта Date </p>
+    <script>
+			"use strict";
+
+			let today = new Date();
+			let yearStartDay = new Date(today.getFullYear(), 0, 1);
+
+			const day = 86400000;
+			const hour = 3600000;
+			const minute = 60000;
+
+			let timeElapsed = today.getTime() - yearStartDay.getTime();
+
+			let days = Math.floor(timeElapsed / day);
+
+			let remainingTime = timeElapsed - days * day;
+
+			let hours = Math.floor(remainingTime / hour);
+			remainingTime -= hours * hour;
+
+			let minutes = Math.floor(remainingTime / minute);
+			let seconds = Math.floor((remainingTime - minutes * minute) / 1000);
+
+			let str = days + " днів, " + hours + " годин, " + minutes + " хвилин, " + seconds + " секунд.";
+
+			document.write(`
+				<p>Поточна дата: ${today.toLocaleDateString()}</p>
+				<p>Початок року: ${yearStartDay.toLocaleDateString()}</p>
+				<p style="font-weight: bold;">З початку року минуло:</p>
+				<div style="padding: 10px; border: 1px solid #ccc;">${str}</div>
+			`);
+
+			console.log("З початку року минуло: ", str);
+    </script>
+</body>
+</html>

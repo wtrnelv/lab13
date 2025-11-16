@@ -1,0 +1,45 @@
+﻿<!DOCTYPE HTML>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>ЛР13. Завдання 6. Бессараб ПП-26</title>
+</head>
+<body>
+    <p style="text-align: center;">Передача функції як аргументу</p>
+    <script>
+			"use strict";
+
+			function ProcessArray(arr, modifierFunction) {
+				let results = [];
+				document.write("<p>Оригінальний масив: [" + arr.join(', ') + "]</p>");
+
+				for (let element of arr) {
+					let modified = modifierFunction(element);
+					results.push(modified);
+				}
+				return results;
+			}
+
+			function Double(number) {
+				return number * 2;
+			}
+
+			function Square(number) {
+				return number * number;
+			}
+
+			let numbers = [5, 15, 30, 60];
+
+			let doubledNumbers = ProcessArray(numbers, Double);
+			document.write(`
+				<p style="color: blue;">Результат подвоєння: [${doubledNumbers.join(', ')}]</p>
+			`);
+
+			let squaredNumbers = ProcessArray(numbers, Square);
+			document.write(`
+				<p style="color: green;">Результат зведення у квадрат: [${squaredNumbers.join(', ')}]</p>
+			`);
+
+    </script>
+</body>
+</html>

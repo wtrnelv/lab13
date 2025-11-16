@@ -1,0 +1,38 @@
+﻿<!DOCTYPE HTML>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>ЛР13. Завдання 8. Бессараб ПП-26</title>
+</head>
+<body>
+    <p style="text-align: center;">Використання масиву 'arguments'</p>
+    <script>
+			"use strict";
+
+			function findMax() {
+				if (arguments.length === 0) {
+					return "Немає аргументів";
+				}
+
+				let maxValue = arguments[0];
+
+				let argList = Array.from(arguments).join(', ');
+				document.write(`
+					<p>Передані аргументи: [${argList}]</p>
+				`);
+
+				for (let i = 1; i < arguments.length; i++) {
+					if (arguments[i] > maxValue) {
+						maxValue = arguments[i];
+					}
+				}
+
+				return maxValue;
+			}
+
+			let max1 = findMax(99, 12, 55, 30, 101, 7);
+			document.write(`Найбільше значення: ${max1}`);
+
+    </script>
+</body>
+</html>

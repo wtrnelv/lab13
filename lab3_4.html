@@ -1,0 +1,40 @@
+﻿<!DOCTYPE HTML>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>ЛР13. Завдання 4. бессараб ПП-26</title>
+</head>
+<body>
+    <p style="text-align: center;">Створення функції, що повертає значення</p>
+    <script>
+			"use strict";
+
+			function CalculateBMI(weightKg, heightM) {
+				if (heightM <= 0 || weightKg <= 0) {
+					return "Некоректні дані";
+				}
+				let bmi = weightKg / (heightM * heightM);
+				return bmi.toFixed(2);
+			}
+
+			let userWeight = 75;
+			let userHeight = 1.78;
+
+			document.write(`
+				<p>Вага: ${userWeight} кг, Зріст: ${userHeight} м</p>
+				<p>Індекс Маси Тіла (ІМТ): ${CalculateBMI(userWeight, userHeight)}</p>
+			`);
+
+			let w2 = 95;
+			let h2 = 1.85;
+			let bmi2 = CalculateBMI(w2, h2);
+
+			document.write(`<br>`);
+			document.write(`
+				<p>Вага: ${w2} кг, Зріст: ${h2} м</p>
+				<p>Індекс Маси Тіла (ІМТ): ${bmi2}</p>
+			`);
+
+    </script>
+</body>
+</html>

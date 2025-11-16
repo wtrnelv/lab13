@@ -1,0 +1,47 @@
+﻿<!DOCTYPE HTML>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>ЛР13. Завдання 5. Бессараь ПП-26</title>
+</head>
+<body>
+    <p style="text-align: center;">Використання функції з параметрами за замовчуванням </p>
+    <script>
+			"use strict";
+
+			/**
+			 * Функція для розрахунку загальної вартості товару, включаючи податок.
+			 * @param {number} basePrice 
+			 * @param {number} taxRate
+			 * @returns {string} 
+			 */
+			function CalculateTotalCost(basePrice, taxRate = 0.20) {
+				if (basePrice < 0) return "Некоректна ціна";
+
+				let totalCost = basePrice * (1 + taxRate);
+
+				return totalCost.toFixed(2); 
+			}
+
+			document.write("<h4>Приклади розрахунку загальної вартості:</h4>");
+
+			let price1 = 100.00;
+			document.write(`
+				<p>1. Ціна: ${price1} грн.
+				<span style="color: black;">(Податок 20% за замовчуванням)</span></p>
+				<p style="font-weight: bold;">Загальна вартість: ${CalculateTotalCost(price1)} грн.</p>
+				<hr>
+			`);
+
+			let price2 = 450.50;
+			let rate2 = 0.10;
+			document.write(`
+				<p>2. Ціна: ${price2} грн.
+				<span style="color: black;">(Вказано податок 10%)</span></p>
+				<p style="font-weight: bold;">Загальна вартість: ${CalculateTotalCost(price2, rate2)} грн.</p>
+				<hr>
+			`);
+
+    </script>
+</body>
+</html>

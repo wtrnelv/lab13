@@ -1,0 +1,31 @@
+﻿<!DOCTYPE HTML>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>ЛР13. Завдання 7. Бессараб ПП-26</title>
+</head>
+<body>
+    <p style="text-align: center;">Використання функції як змінної</p>
+    <script>
+			"use strict";
+
+			let area = function(width, height) {
+				return width * height;
+			};
+
+			let aliasForArea = area;
+
+			let width1 = 15;
+			let height1 = 8;
+			let area1 = area(width1, height1);
+			document.write(`
+				<p>Площа прямокутника ${width1}x${height1}: ${area1}</p>
+			`);
+
+			document.write(`
+				<p>Тип змінної 'area': ${typeof area}</p>
+			`);
+
+    </script>
+</body>
+</html>

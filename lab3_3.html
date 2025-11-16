@@ -1,0 +1,39 @@
+﻿<!DOCTYPE HTML>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>ЛР13. Завдання 3. Бессараб ПП-26</title>
+</head>
+<body>
+    <p style="text-align: center;">Створення функції-процедури з аргументами</p>
+    <script>
+			"use strict";
+
+			function CalculateAndDisplayRectangle(width, height) {
+				let area = width * height;
+
+				let perimeter = 2 * (width + height);
+
+				document.write(`
+					<div style="margin-bottom: 20px; padding: 10px; border: 1px solid #ccc;">
+						<h4>Прямокутник з параметрами:</h4>
+						<ul>
+							<li>Ширина (A): <b>${width}</b></li>
+							<li>Висота (B): <b>${height}</b></li>
+						</ul>
+						<p style="color: blue;">Площа (S): <b>${area}</b></p>
+						<p style="color: green;">Периметр (P): <b>${perimeter}</b></p>
+					</div>
+				`);
+			}
+
+			document.write("<h3>Приклад 1:</h3>");
+			CalculateAndDisplayRectangle(10, 5); // Ширина 10, Висота 5
+
+			document.write("<h3>Приклад 2:</h3>");
+			CalculateAndDisplayRectangle(7, 7); // Квадрат
+
+
+    </script>
+</body>
+</html>
